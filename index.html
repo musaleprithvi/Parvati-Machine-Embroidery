@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Parvati Machine Embroidery | Luxury Blouse Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #faf3e0;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(201, 169, 89, 0.03) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(201, 169, 89, 0.03) 0%, transparent 25%);
+            color: #1e2b3c;
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Decorative side elements (floral/vein like) */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            width: 180px;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.25;
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: top center;
+        }
+
+        body::before {
+            left: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 800" opacity="0.3"><path d="M20 100 Q 60 50 100 120 T 180 200 Q 140 280 80 260 T 10 340 Q 50 400 100 380 T 160 450 Q 120 520 60 500 T 0 580 Q 40 640 90 620 T 150 700 Q 110 760 50 740" stroke="%23c9a959" fill="none" stroke-width="2"/><circle cx="40" cy="200" r="8" fill="%23c9a959" opacity="0.3"/><circle cx="120" cy="380" r="12" fill="%23c9a959" opacity="0.3"/><circle cx="70" cy="550" r="10" fill="%23c9a959" opacity="0.3"/><circle cx="150" cy="680" r="15" fill="%23c9a959" opacity="0.2"/></svg>');
+        }
+
+        body::after {
+            right: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 800" opacity="0.3"><path d="M180 100 Q 140 50 80 120 T 0 200 Q 40 280 100 260 T 170 340 Q 130 400 80 380 T 20 450 Q 60 520 120 500 T 180 580 Q 140 640 90 620 T 30 700 Q 70 760 130 740" stroke="%23c9a959" fill="none" stroke-width="2"/><circle cx="160" cy="200" r="8" fill="%23c9a959" opacity="0.3"/><circle cx="80" cy="380" r="12" fill="%23c9a959" opacity="0.3"/><circle cx="130" cy="550" r="10" fill="%23c9a959" opacity="0.3"/><circle cx="50" cy="680" r="15" fill="%23c9a959" opacity="0.2"/></svg>');
+        }
+
+        /* HEADER – semi‑transparent with blur */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 25, 41, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 12px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            height: 65px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(201, 169, 89, 0.3);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #c9a959;
+            font-weight: 700;
+        }
+
+        /* HERO */
+        .hero {
+            margin-top: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-frame {
+            width: 95%;
+            max-width: 1100px;
+            height: 500px;
+            background: #fffcf8;
+            border-radius: 30px;
+            padding: 15px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            border: 2px solid #c9a959;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-frame::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid #c9a959;
+            border-radius: 22px;
+            pointer-events: none;
+            z-index: 2;
+            box-shadow: inset 0 0 10px rgba(201, 169, 89, 0.2);
+        }
+
+        .hero-images {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-images img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        .hero-images img.active {
+            opacity: 1;
+        }
+
+        .hero-text {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: #e4d20b;
+            background: rgba(10, 25, 41, 0.75);
+            backdrop-filter: blur(4px);
+            padding: 18px 36px;
+            border-radius: 50px;
+            border: 1px solid rgba(201, 169, 89, 0.5);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .hero-text p {
+            font-size: 14px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            text-align: center;
+            margin: 70px 0 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 600;
+            color: #0a1929;
+            position: relative;
+            z-index: 5;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #c9a959;
+            margin: 15px auto 0;
+            border-radius: 2px;
+            box-shadow: 0 0 8px rgba(201, 169, 89, 0.5);
+        }
+
+        .book-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .book-title i {
+            margin-right: 12px;
+            color: #c9a959;
+            font-size: 36px;
+        }
+
+        /* SLIDER */
+        .slider-container {
+            max-width: 1000px;
+            margin: auto;
+            height: 450px;
+            background: #fff8f0;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            cursor: pointer;
+            border: 1px solid #e0d6cc;
+            z-index: 5;
+        }
+
+        .blouse-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .blouse-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 30px;
+        }
+
+        .blouse-slide.active {
+            opacity: 1;
+        }
+
+        .slider-dots {
+            text-align: center;
+            margin-top: 20px;
+            z-index: 5;
+            position: relative;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #b0a392;
+            border-radius: 50%;
+            margin: 0 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .dot.active {
+            background: #c9a959;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(201, 169, 89, 0.6);
+        }
+
+        /* GALLERY POPUP (multi‑image) */
+        .gallery-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .gallery-popup img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .gallery-popup .close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 40px;
+            color: #fff;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            z-index: 10001;
+        }
+
+        .gallery-popup .close:hover {
+            opacity: 0.7;
+        }
+
+        .nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            font-size: 48px;
+            color: white;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background- 0.3s;
+            z-index: 10001;
+        }
+
+        .nav:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .prev {
+            left: 30px;
+        }
+
+        .next {
+            right: 30px;
+        }
+
+        /* GRID – cards */
+        /* AMAZON STYLE GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            padding: 15px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: 0.2s ease;
+            border: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .card img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #f5f5f5;
+        }
+
+        .card:hover img {
+            transform: scale(1.02);
+        }
+
+
+
+        .card-info {
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .product-title {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.3;
+            height: 34px;
+            overflow: hidden;
+        }
+
+        .rating {
+            font-size: 12px;
+            color: #f59e0b;
+        }
+
+        .fav {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: white;
+            padding: 4px 6px;
+            border-radius: 50%;
+            font-size: 16px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .fav.active {
+            color: #e90e0e;
+            transform: scale(1.1);
+        }
+
+        .fav:hover {
+            color: #e11919;
+        }
+
+        /* Book-like effect for Design Book cards */
+        #designBookGrid .card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        #designBookGrid .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            background: linear-gradient(135deg, rgba(201, 169, 89, 0.15) 0%, transparent 50%);
+            transition: width 0.3s, height 0.3s;
+            pointer-events: none;
+            border-radius: 0 0 0 20px;
+        }
+
+        #designBookGrid .card:hover::after {
+            width: 70px;
+            height: 70px;
+        }
+
+        #designBookGrid .card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 2px 2px 12px rgba(201, 169, 89, 0.2);
+        }
+
+        /* CONTACT */
+        .contact-box {
+            text-align: center;
+            padding: 45px;
+            background: #ffffff;
+            margin: 40px 60px;
+            border-radius: 36px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0e4d8;
+            position: relative;
+            z-index: 5;
+        }
+
+        .contact-box p {
+            margin: 18px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 17px;
+            color: #1e2b3c;
+        }
+
+        .contact-box i {
+            color: #c9a959;
+            width: 28px;
+            font-size: 20px;
+        }
+
+        /* LIGHTBOX (single image) */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(12px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox .close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 44px;
+            color: #fff;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            z-index: 10000;
+        }
+
+        .lightbox .close:hover {
+            opacity: 0.7;
+        }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+            z-index: 9999;
+            font-size: 38px;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            header {
+                padding: 10px 20px;
+                height: 60px;
+            }
+
+            .hero-frame {
+                height: 400px;
+            }
+
+            .hero-text h1 {
+                font-size: 22px;
+            }
+
+            .hero-text p {
+                font-size: 12px;
+            }
+
+            .hero-text {
+                padding: 12px 24px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .grid {
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .contact-box {
+                margin: 30px 20px;
+                padding: 30px;
+            }
+
+            .slider-container {
+                height: 350px;
+            }
+
+            body::before,
+            body::after {
+                width: 80px;
+                opacity: 0.15;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">PARVATI <span>MACHINE</span> EMBROIDERY</div>
+    </header>
+
+    <!-- HERO with working Unsplash images -->
+    <div class="hero">
+        <div class="hero-frame">
+            <div class="hero-images">
+                <img src="full2.jpeg" alt="Luxury Blouse" class="active">
+                <img src="full3.jpeg" alt="Designer Blouse">
+                <img src="full1.jpeg" alt="Elegant Blouse">
+                <img src="machine4.jpeg" alt="Embroidered Blouse">
+                <img src="machine1.jpeg" alt="Silk Blouse">
+                <img src="machine6.jpeg" alt="Bridal Blouse">
+                <img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992" alt="Cotton Blouse">
+            </div>
+            <div class="hero-text">
+                <h1>Elegant Machine Embroidery</h1>
+                <p>Designer Blouses for Every Occasion</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Our Collection</h2>
+
+    <!-- SLIDER (auto‑generated) -->
+    <div class="slider-container" id="clickSlider"></div>
+    <div class="slider-dots" id="sliderDots"></div>
+
+    <!-- MAIN COLLECTION -->
+    <h2 class="section-title">Signature Blouses</h2>
+    <div class="grid" id="collectionGrid"></div>
+
+    <!-- DESIGN BOOK -->
+    <h2 class="section-title book-title">
+        <i class="fas fa-book-open"></i> Design Book
+    </h2>
+    <div class="grid" id="designBookGrid"></div>
+
+    <!-- FAVOURITES -->
+    <h2 class="section-title">My Favourites</h2>
+    <div class="grid" id="favContainer"></div>
+
+    <!-- CONTACT -->
+    <h2 class="section-title">Visit Our Studio</h2>
+    <div class="contact-box">
+        <p><i class="fas fa-user"></i> <strong>Owner:</strong> Shilpa Bhargav Musale</p>
+        <p><i class="fas fa-phone-alt"></i> <strong>Phone:</strong> +91 8722470804</p>
+        <p><i class="fab fa-whatsapp"></i> <strong>WhatsApp:</strong> +91 8722470804</p>
+        <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong><br>20th Cross,UnionBank road, Behind Darbar
+            Electricals,
+            Vidyagiri, Bagalkot, Karnataka</p>
+    </div>
+
+    <!-- MAP -->
+    <div style="margin:10px 40px; position: relative; z-index: 5;">
+        <iframe
+            src="https://www.google.com/maps?q=20th+cross+behind+darbar+electricals+vidyagiri+bagalkot+karnataka&output=embed"
+            width="100%" height="400" style="border-radius:28px; border:0; box-shadow:0 15px 30px rgba(0,0,0,0.1);"
+            allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <!-- LIGHTBOX (single image) -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <span class="close" onclick="closeLightbox(event)">×</span>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <!-- MULTI-IMAGE GALLERY POPUP -->
+    <div class="gallery-popup" id="galleryPopup">
+        <span class="close" onclick="closeGallery()">×</span>
+        <button class="nav prev" onclick="prevImage()">❮</button>
+        <img id="galleryImage" src="">
+        <button class="nav next" onclick="nextImage()">❯</button>
+    </div>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        (function () {
+            const placeholderBase = 'https://images.unsplash.com/';
+
+            // -------------------- SLIDER --------------------
+            const sliderImages = [
+                'back3.jpeg', 'back4.jpeg', 'back12.jpeg', 'back39.jpeg', 'back38.jpeg',
+                'back34.jpeg', 'back33.jpeg', 'back32.jpeg', 'back31.jpeg', 'back30.jpeg',
+                'back31.jpeg', 'back30.jpeg', 'back29.jpeg', 'back24.jpeg', 'back21.jpeg',
+                'back20.jpeg', 'back14.jpeg', 'back11.jpeg', 'back10.jpeg', 'back9.jpeg',
+                'back8.jpeg', 'back6.jpeg', 'back5.jpeg', 'back7.jpeg'
+            ];
+            const sliderContainer = document.getElementById('clickSlider');
+            const sliderDots = document.getElementById('sliderDots');
+            sliderContainer.innerHTML = '';
+            sliderImages.forEach((src, i) => {
+                const slide = document.createElement('div');
+                slide.className = 'blouse-slide' + (i === 0 ? ' active' : '');
+                slide.innerHTML = `<img src="${src}" alt="Design ${i + 1}" onerror="this.src='${placeholderBase}photo-1585487000160-6ebcfceb0d03'">`;
+                sliderContainer.appendChild(slide);
+            });
+            sliderDots.innerHTML = '';
+            sliderImages.forEach((_, i) => {
+                const dot = document.createElement('span');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.dataset.index = i;
+                sliderDots.appendChild(dot);
+            });
+
+            // Slider logic
+            let slideIndex = 0;
+            const slides = document.querySelectorAll('.blouse-slide');
+            const dots = document.querySelectorAll('.dot');
+            const sliderClick = document.getElementById('clickSlider');
+
+            function showSlide(index) {
+                slides.forEach(s => s.classList.remove('active'));
+                dots.forEach(d => d.classList.remove('active'));
+                slides[index].classList.add('active');
+                dots[index].classList.add('active');
+            }
+
+            function nextSlide() {
+                slideIndex = (slideIndex + 1) % slides.length;
+                showSlide(slideIndex);
+            }
+
+            setInterval(nextSlide, 3000);
+            sliderClick.addEventListener('click', nextSlide);
+
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    slideIndex = i;
+                    showSlide(slideIndex);
+                });
+            });
+
+            // -------------------- HERO SLIDER (already in HTML, just ensure interval) --------------------
+            let heroIndex = 0;
+            const heroImages = document.querySelectorAll('.hero-images img');
+            if (heroImages.length > 0) {
+                setInterval(() => {
+                    heroImages[heroIndex].classList.remove('active');
+                    heroIndex = (heroIndex + 1) % heroImages.length;
+                    heroImages[heroIndex].classList.add('active');
+                }, 4000);
+            }
+
+            // -------------------- COLLECTION DATA --------------------
+            const collectionItems = [
+                { back: 'back4.jpeg', sleeve: 'sleeve4.jpeg', price: '₹ 2499' },
+                { back: 'back5.jpeg', sleeve: 'sleeve5.jpeg', neck: 'neck5.jpeg', price: '₹ 2899' },
+                { back: 'back6.jpeg', sleeve: 'sleeve6.jpeg', neck: 'neck6.jpeg', price: '₹ 3299' },
+                { back: 'back11.jpeg', sleeve: 'sleeve11.jpeg', price: '₹ 2499' },
+                { back: 'back12.jpeg', sleeve: 'sleeve12.jpeg', price: '₹ 2499' },
+                { back: 'back14.jpeg', sleeve: 'sleeve14.jpeg', price: '₹ 2499' },
+                { back: 'back17.jpeg', sleeve: 'sleeve17.jpeg', price: '₹ 2499' },
+                { back: 'back19.jpeg', sleeve: 'sleeve19.jpeg', price: '₹ 2499' },
+                { back: 'back20.jpeg', sleeve: 'sleeve20.jpeg', price: '₹ 2499' },
+                { back: 'back21.jpeg', sleeve: 'sleeve21.jpeg', price: '₹ 2499' },
+                { back: 'back22.jpeg', sleeve: 'sleeve22.jpeg', price: '₹ 2499' },
+                { back: 'back24.jpeg', sleeve: 'sleeve24.jpeg', price: '₹ 2499' },
+                { back: 'back25.jpeg', sleeve: 'sleeve25.jpeg', price: '₹ 2499' },
+                { back: 'back26.jpeg', sleeve: 'sleeve26.jpeg', price: '₹ 2499' },
+                { back: 'back27.jpeg', sleeve: 'sleeve27.jpeg', price: '₹ 2499' },
+                { back: 'back28.jpeg', sleeve: 'sleeve28.jpeg', price: '₹ 2499' },
+                { back: 'back30.jpeg', sleeve: 'sleeve30.jpeg', price: '₹ 2499' },
+                { back: 'back31.jpeg', sleeve: 'sleeve31.jpeg', price: '₹ 2499' },
+                { back: 'back32.jpeg', sleeve: 'sleeve32.jpeg', price: '₹ 2499' },
+                { back: 'back33.jpeg', sleeve: 'sleeve33.jpeg', price: '₹ 2499' },
+                { back: 'back34.jpeg', sleeve: 'sleeve34.jpeg', price: '₹ 2499' },
+                { back: 'back36.jpeg', sleeve: 'sleeve36.jpeg', price: '₹ 2499' },
+                { back: 'back37.jpeg', sleeve: 'sleeve37.jpeg', price: '₹ 2499' },
+                { back: 'back38.jpeg', sleeve: 'sleeve38.jpeg', price: '₹ 2499' },
+                { back: 'back8.jpeg', price: '₹ 2499' },
+                { back: 'back9.jpeg', price: '₹ 2499' },
+                { back: 'back10.jpeg', price: '₹ 2499' },
+                { back: 'back13.jpeg', price: '₹ 2499' },
+                { back: 'back15.jpeg', price: '₹ 2499' },
+                { back: 'back18.jpeg', price: '₹ 2499' },
+                { back: 'back29.jpeg', price: '₹ 2499' },
+                { back: 'sleeve16.jpeg', price: '₹ 2499' },
+                { back: 'sleeve23.jpeg', price: '₹ 2499' },
+                { back: 'sleeve35.jpeg', price: '₹ 2499' }
+            ];
+
+            const collectionGrid = document.getElementById('collectionGrid');
+            collectionGrid.innerHTML = '';
+            collectionItems.forEach(item => {
+                const gallery = [item.back];
+                if (item.sleeve) gallery.push(item.sleeve);
+                if (item.neck) gallery.push(item.neck);
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.setAttribute('onclick', `openGallery(${JSON.stringify(gallery)})`);
+                card.innerHTML = `
+                <img src="${item.back}" alt="Blouse" onerror="this.src='${placeholderBase}photo-1585487000160-6ebcfceb0d03'">
+                <div class="card-info">
+                    <span class="price">${item.price}</span>
+                    <span class="fav" onclick="event.stopPropagation(); toggleFav(this, '${item.back}')">❤</span>
+                </div>
+            `;
+                collectionGrid.appendChild(card);
+            });
+
+            // -------------------- DESIGN BOOK --------------------
+            const bookItems = [
+                { img: 'Album1.jpeg', price: '₹ 1999' },
+                { img: 'Album2.jpeg', price: '₹ 2299' },
+                { img: 'Album3.jpeg', price: '₹ 2799' },
+                { img: 'Album4.jpeg', price: '₹ 3199' },
+                { img: 'Album5.jpeg', price: '₹ 3499' },
+                { img: 'Album6.jpeg', price: '₹ 2899' },
+                { img: 'Album7.jpeg', price: '₹ 3099' },
+                { img: 'AngelDesign8.jpeg', price: '₹ 2599' },
+                { img: 'AngelDesign9.jpeg', price: '₹ 2599' },
+                { img: 'AngelDesign22.jpeg', price: '₹ 2599' },
+                { img: 'AngelDesign23.jpeg', price: '₹ 2599' },
+                { img: 'AngelDesign24.jpeg', price: '₹ 2599' },
+                { img: 'AngelDesign25.jpeg', price: '₹ 2599' },
+                { img: 'Krishna11.jpeg', price: '₹ 2599' },
+                { img: 'Madhuvanshi12.jpeg', price: '₹ 2599' },
+                { img: 'Madhuvanshi13.jpeg', price: '₹ 2599' },
+                { img: 'Madhuvanshi14.jpeg', price: '₹ 2599' },
+                { img: 'Madhuvanshi15.jpeg', price: '₹ 2599' },
+                { img: 'Madhuvanshi16.jpeg', price: '₹ 2599' },
+                { img: 'Madhuvanshi17.jpeg', price: '₹ 2599' },
+                { img: 'Madhuvanshi18.jpeg', price: '₹ 2599' },
+                { img: 'Madhuvanshi19.jpeg', price: '₹ 2599' },
+                { img: 'Madhuvanshi20.jpeg', price: '₹ 2599' }
+            ];
+            const designBookGrid = document.getElementById('designBookGrid');
+            designBookGrid.innerHTML = '';
+            bookItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                <img src="${item.img}" alt="Design Book" onclick="openLightbox('${item.img}')">
+                <div class="card-info">
+                    <span class="price">${item.price}</span>
+                    <span class="fav" onclick="event.stopPropagation(); toggleFav(this, '${item.img}')">❤</span>
+                </div>
+            `;
+                designBookGrid.appendChild(card);
+            });
+
+            // -------------------- FAVOURITES SYSTEM --------------------
+            let favourites = new Set();
+
+            window.toggleFav = function (element, imgSrc) {
+                element.classList.toggle('active');
+                const actualSrc = element.closest('.card').querySelector('img').src;
+                if (element.classList.contains('active')) {
+                    favourites.add(actualSrc);
+                } else {
+                    favourites.delete(actualSrc);
+                }
+                renderFavourites();
+            };
+
+            function renderFavourites() {
+                const favContainer = document.getElementById('favContainer');
+                favContainer.innerHTML = '';
+                const allCards = [
+                    ...document.querySelectorAll('#collectionGrid .card'),
+                    ...document.querySelectorAll('#designBookGrid .card')
+                ];
+                const favCards = allCards.filter(card => {
+                    const imgSrc = card.querySelector('img').src;
+                    return favourites.has(imgSrc);
+                });
+                favCards.forEach(card => {
+                    const clone = card.cloneNode(true);
+                    const heart = clone.querySelector('.fav');
+                    const img = clone.querySelector('img');
+                    const imgSrc = img.src;
+                    heart.onclick = (e) => {
+                        e.stopPropagation();
+                        toggleFav(heart, imgSrc);
+                    };
+                    img.onclick = (e) => {
+                        e.stopPropagation();
+                        openLightbox(imgSrc);
+                    };
+                    clone.removeAttribute('onclick');
+                    favContainer.appendChild(clone);
+                });
+            }
+
+            // -------------------- LIGHTBOX --------------------
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+
+            window.openLightbox = function (src) {
+                lightbox.style.display = 'flex';
+                lightboxImg.src = src;
+            };
+
+            window.closeLightbox = function (event) {
+                if (event.target === lightbox || event.target.classList.contains('close')) {
+                    lightbox.style.display = 'none';
+                }
+            };
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.style.display === 'flex') {
+                    lightbox.style.display = 'none';
+                }
+            });
+
+            // -------------------- MULTI-IMAGE GALLERY --------------------
+            let galleryImages = [];
+            let currentIndex = 0;
+
+            window.openGallery = function (images) {
+                galleryImages = images;
+                currentIndex = 0;
+                document.getElementById('galleryImage').src = galleryImages[currentIndex];
+                document.getElementById('galleryPopup').style.display = 'flex';
+            };
+
+            window.closeGallery = function () {
+                document.getElementById('galleryPopup').style.display = 'none';
+            };
+
+            window.nextImage = function () {
+                currentIndex = (currentIndex + 1) % galleryImages.length;
+                document.getElementById('galleryImage').src = galleryImages[currentIndex];
+            };
+
+            window.prevImage = function () {
+                currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+                document.getElementById('galleryImage').src = galleryImages[currentIndex];
+            };
+
+            renderFavourites();
+        })();
+    </script>
+
+</body>
+
+</html>
